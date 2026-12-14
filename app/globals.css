@@ -1,69 +1,33 @@
-/* Tailwind v4 — CSS-first config. The shadcn-style HSL vars live in :root and
-   are exposed as Tailwind tokens via @theme inline so utilities like
-   `bg-background text-foreground border-border ring-ring` keep working.
-
-   Phase 1 of the soyemprendator.com visual rebuild:
-   - :root is now the deep-brown "dark" look (the brand default).
-   - .dark is the special "amber-on-cream" light variant.
-   - New brand tokens: --pink (rose CTA) and --cream (warm peach). */
 @import "tailwindcss";
 @import "tw-animate-css";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-:root {
-  /* El Gato Colectivo warm cream & amber light palette (site default) */
-  --background: 36 30% 98%;
-  --foreground: 30 30% 12%;
-  --card: 0 0% 100%;
-  --card-foreground: 30 30% 12%;
-  --popover: 0 0% 100%;
-  --popover-foreground: 30 30% 12%;
-  --primary: 38 92% 50%;
-  --primary-foreground: 30 30% 10%;
-  --secondary: 30 25% 94%;
-  --secondary-foreground: 30 30% 12%;
-  --muted: 30 20% 94%;
-  --muted-foreground: 30 15% 42%;
-  --accent: 38 92% 50%;
-  --accent-foreground: 30 30% 10%;
-  --destructive: 0 80% 50%;
-  --destructive-foreground: 0 0% 100%;
-  --border: 30 20% 88%;
-  --input: 30 20% 88%;
-  --ring: 38 92% 50%;
-  --radius: 0.625rem;
-
-  /* Brand warm tones */
-  --pink: 6 70% 88%;
-  --cream: 38 60% 94%;
-}
-
+:root,
 .dark {
-  /* Deep brown dark fallback */
-  --background: 22 18% 9%;
-  --foreground: 38 30% 88%;
-  --card: 22 18% 12%;
-  --card-foreground: 38 30% 88%;
-  --popover: 22 18% 12%;
-  --popover-foreground: 38 30% 88%;
-  --primary: 38 92% 55%;
-  --primary-foreground: 22 18% 9%;
-  --secondary: 22 18% 15%;
-  --secondary-foreground: 38 30% 88%;
-  --muted: 22 18% 15%;
-  --muted-foreground: 38 15% 65%;
-  --accent: 38 92% 55%;
-  --accent-foreground: 22 18% 9%;
-  --destructive: 0 70% 50%;
-  --destructive-foreground: 38 30% 88%;
-  --border: 22 15% 20%;
-  --input: 22 15% 20%;
-  --ring: 38 92% 55%;
+  /* Raíces Vivas by Kim — Universo Oscuro Botánico (Obsidiana, Piedra Natural y Musgo Vivo) */
+  --background: 220 18% 3%;
+  --foreground: 72 28% 90%;
+  --card: 120 10% 6%;
+  --card-foreground: 72 28% 90%;
+  --popover: 120 12% 7%;
+  --popover-foreground: 72 28% 90%;
+  --primary: 72 28% 90%;
+  --primary-foreground: 68 18% 7%;
+  --secondary: 110 10% 10%;
+  --secondary-foreground: 72 22% 88%;
+  --muted: 110 8% 11%;
+  --muted-foreground: 85 8% 58%;
+  --accent: 85 25% 58%;
+  --accent-foreground: 72 28% 95%;
+  --destructive: 0 70% 52%;
+  --destructive-foreground: 0 0% 98%;
+  --border: 80 10% 15%;
+  --input: 80 10% 15%;
+  --ring: 85 25% 58%;
+  --radius: 0.75rem;
 }
 
-/* Tailwind v4 tokens. The CSS variables from :root are wrapped in hsl() here
-   so utilities like bg-background resolve to hsl(22 18% 9%) at runtime. */
 @theme inline {
   --color-background: hsl(var(--background));
   --color-foreground: hsl(var(--foreground));
@@ -88,47 +52,39 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
 
-  /* Brand warm tones — pink (sticky note) + cream (warm cards). */
-  --color-pink: hsl(var(--pink));
-  --color-cream: hsl(var(--cream));
-
-  /* El Gato Colectivo brand palette — amber is built into Tailwind v4.
-     `text-amber-500`/`bg-amber-500` are used directly in components.
-     ink-50 darkened so it doesn't read as white when used as a card-on-card
-     tint over the dark page. */
-  --color-ink-50: #fbfaf8;
-  --color-ink-100: #f5f2ed;
-  --color-ink-200: #e6e2db;
-  --color-ink-300: #cfcdc9;
-  --color-ink-400: #aea9a2;
-  --color-ink-500: #6b6760;
-  --color-ink-600: #56524c;
-  --color-ink-700: #47433e;
-  --color-ink-800: #3b3834;
-  --color-ink-900: #1f1d1b;
-
-  /* Fonts — declared in app/layout.tsx as CSS variables on <html>. */
   --font-sans: var(--font-sans), system-ui, sans-serif;
   --font-display: var(--font-display), Georgia, serif;
-  --font-brush: var(--font-brush), cursive;
+  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
 @layer base {
-  * { border-color: hsl(var(--border)); }
-  body {
-    background-color: hsl(var(--background));
-    color: hsl(var(--foreground));
-    -webkit-font-smoothing: antialiased;
-    font-feature-settings: "rlig" 1, "calt" 1;
+  * {
+    border-color: hsl(var(--border));
   }
-  /*
-   * Tailwind v4 dropped auto-centering and default padding on the `container` utility.
-   * Restore standard responsive container behavior so layout blocks have proper
-   * margins/padding on mobile, tablet, and desktop without touching screen edges.
-   */
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    overflow-x: clip;
+  }
+  body {
+    background-color: #07080a;
+    color: #eaeddd;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    letter-spacing: 0.004em;
+  }
+  a,
+  button,
+  input,
+  textarea,
+  select {
+    touch-action: manipulation;
+  }
   .container {
     margin-inline: auto;
-    padding-inline: 1rem;
+    padding-inline: 1.25rem;
   }
   @media (min-width: 640px) {
     .container {
@@ -142,62 +98,66 @@
   }
 }
 
-/* Subtle scroll polish */
-html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+/* Safe-area bottom padding helper for mobile gesture bars / notches */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Subtle organic mineral grain texture echoing the stone button & charred wood */
+.botanical-surface {
+  position: relative;
+}
+.botanical-surface::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='1' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.032;
+  mix-blend-mode: screen;
+}
+
+/* Subtle radial spotlight sheen on interactive product cards */
+.lamp-card {
+  position: relative;
+}
+.lamp-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  background: radial-gradient(
+    260px circle at var(--mx, 50%) var(--my, 30%),
+    rgba(234, 237, 221, 0.065),
+    rgba(154, 176, 123, 0.025) 45%,
+    transparent 74%
+  );
+}
+@media (hover: hover) {
+  .lamp-card:hover::after {
+    opacity: 1;
   }
 }
-::selection { background: hsl(38 92% 50% / 0.25); }
 
-/* Header elevation once user scrolls past the top. */
-[data-scrolled="true"] {
-  box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.08), 0 1px 2px -1px rgb(0 0 0 / 0.06);
-  border-bottom-color: hsl(var(--border));
+/* Editorial underline micro-interaction */
+.link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0% 100%;
+  background-repeat: no-repeat;
+  background-size: 0% 1px;
+  transition:
+    background-size 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 180ms ease;
 }
-body[data-menu-open="true"] { overflow: hidden; }
-/* Prevent decorative SVGs (cat-outline, watercolor washes) from causing
-   horizontal overflow on mobile. clip is safer than hidden (preserves
-   sticky-position descendants if any). */
-html { overflow-x: clip; }
-body { overflow-x: clip; }
-
-/* Tenant-site resets (used by the [site] routes) */
-.tenant-body {
-  font-family: var(--font-sans, system-ui, sans-serif);
-}
-.tenant-display {
-  font-family: var(--font-display, Georgia, serif);
+.link-underline:hover,
+.link-underline:focus-visible,
+.link-underline[data-active="true"] {
+  background-size: 100% 1px;
 }
 
-@keyframes float {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-20px);
-  }
-}
-
-.animate-float {
-  animation: float 5s ease-in-out infinite;
-}
-
-/* Shimmer animation for Skeleton loaders.
-   Horizontal sweep from -100% → 100% creates the gradient shine effect. */
-@keyframes shimmer {
-  from { transform: translateX(-100%); }
-  to { transform: translateX(100%); }
-}
-.animate-\[shimmer_1\.6s_infinite\] {
-  animation: shimmer 1.6s infinite linear;
-}
-
-/* Hide scrollbar for mobile carousels and swipeable pills */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
@@ -206,123 +166,148 @@ body { overflow-x: clip; }
   scrollbar-width: none;
 }
 
-/* Editorial micro-interactions inspired by portfolio craft */
-.link-underline {
-  background-image: linear-gradient(currentColor, currentColor);
-  background-position: 0% 100%;
-  background-repeat: no-repeat;
-  background-size: 0% 1.5px;
-  transition: background-size 220ms cubic-bezier(0.16, 1, 0.3, 1), color 180ms ease;
-}
-.link-underline:hover,
-.link-underline:focus-visible,
-.link-underline[data-active="true"] {
-  background-size: 100% 1.5px;
+/* Defer layout and paint of below-the-fold sections until near viewport */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 720px;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .link-underline {
-    transition: none;
+/* ==========================================================================
+   SpotlightRevealHero — Organic Stone CTA & Cutout Wildflower Petals
+   ========================================================================== */
+@media (max-height: 620px) and (min-width: 560px) {
+  .spotlight-hero .spotlight-layout {
+    padding: 72px 32px 24px;
+  }
+  .spotlight-hero .spotlight-heading {
+    padding: 12px 0 14px;
+  }
+  .spotlight-hero .spotlight-heading h1 {
+    font-size: clamp(32px, 5vw, 54px);
+  }
+  .spotlight-hero .spotlight-layout p {
+    font-size: 13px;
+    max-width: 45ch;
+    line-height: 1.48;
+  }
+  .spotlight-hero .spotlight-action {
+    margin-top: 18px;
+  }
+  .spotlight-hero .brd-cta {
+    width: 104px;
+    height: 104px;
+    font-size: 12.5px;
   }
 }
 
-.eyebrow-editorial {
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
+.brd-cta {
+  isolation: isolate;
+}
+.brd-cta .brd-stone {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  border-radius: 54% 46% 51% 49% / 48% 54% 46% 52%;
+  background:
+    radial-gradient(70% 62% at 34% 27%, #fbfaf2 0%, rgba(251, 250, 242, 0) 72%),
+    radial-gradient(85% 80% at 72% 80%, #dde2cb 0%, rgba(221, 226, 203, 0) 74%),
+    #eaeddd;
+  transform: rotate(-8deg);
+  animation: brd-breathe 6.5s ease-in-out infinite alternate paused;
+}
+.brd-cta .brd-stone::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    80% 72% at 40% 32%,
+    #fffdf3 0%,
+    rgba(255, 253, 243, 0) 76%
+  );
+  opacity: 0;
+  transition: opacity 600ms ease;
+}
+.brd-cta .brd-grain {
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='k'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='1' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='3' intercept='-1'/%3E%3CfeFuncG type='linear' slope='3' intercept='-1'/%3E%3CfeFuncB type='linear' slope='3' intercept='-1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23k)'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+  opacity: 0.13;
+}
+.brd-cta:hover .brd-stone,
+.brd-cta:focus-visible .brd-stone {
+  animation-play-state: running;
+}
+.brd-cta:hover .brd-stone::before,
+.brd-cta:focus-visible .brd-stone::before {
+  opacity: 1;
+}
+.brd-cta:focus-visible {
+  outline: none;
+}
+.brd-cta:focus-visible .brd-stone {
+  outline: 2px solid rgba(234, 237, 221, 0.78);
+  outline-offset: 5px;
 }
 
-/* Floo / AfroBella Modern Hero Section Animations */
-@keyframes floo-orb-spin {
-  to {
-    transform: rotate(360deg);
+@keyframes brd-breathe {
+  0% {
+    border-radius: 54% 46% 51% 49% / 48% 54% 46% 52%;
   }
-}
-
-@keyframes floo-underline-draw {
-  to {
-    stroke-dashoffset: 0;
+  35% {
+    border-radius: 49% 51% 46% 54% / 53% 47% 54% 46%;
   }
-}
-
-@keyframes floo-button-sweep {
-  0%, 60% {
-    left: -60%;
+  70% {
+    border-radius: 52% 48% 55% 45% / 46% 52% 49% 51%;
   }
   100% {
-    left: 130%;
+    border-radius: 47% 53% 50% 50% / 52% 46% 53% 48%;
   }
 }
 
-@keyframes floo-caret-blink {
-  50% {
-    opacity: 0;
-  }
+.brd-petal {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  background-image: url("/media/hero/flower-sprite.webp");
+  background-size: 400% 300%;
+  background-position: var(--bp);
+  background-repeat: no-repeat;
 }
-
-@keyframes floo-rise {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
-  }
-}
-
-@keyframes floo-border-rotate {
-  to {
-    --a: 360deg;
-  }
-}
-
-.animate-orb-spin {
-  animation: floo-orb-spin 22s linear infinite;
-}
-
-.animate-underline-draw {
-  animation: floo-underline-draw 1.3s cubic-bezier(0.65, 0, 0.35, 1) forwards;
-}
-
-.animate-button-sweep {
-  animation: floo-button-sweep 3.2s ease-in-out infinite;
-}
-
-.animate-caret-blink {
-  animation: floo-caret-blink 0.9s infinite;
-}
-
-.animate-rise {
-  animation: floo-rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-/* Tactile micro-interactions for AfroBella cards and buttons */
-.afro-card-hover {
-  transition:
-    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.25s ease;
-}
-
-.afro-card-hover:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 18px 36px -14px rgba(163, 50, 78, 0.16);
-  border-color: #d4bdb5;
-}
-
-.afro-press {
-  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.afro-press:active {
-  transform: scale(0.97);
+.brd-petal::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='k'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='1' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='3' intercept='-1'/%3E%3CfeFuncG type='linear' slope='3' intercept='-1'/%3E%3CfeFuncB type='linear' slope='3' intercept='-1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23k)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+  opacity: 0.42;
+  -webkit-mask-image: url("/media/hero/flower-sprite.webp");
+  mask-image: url("/media/hero/flower-sprite.webp");
+  -webkit-mask-size: 400% 300%;
+  mask-size: 400% 300%;
+  -webkit-mask-position: var(--bp);
+  mask-position: var(--bp);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .afro-card-hover,
-  .afro-press {
+  html {
+    scroll-behavior: auto;
+  }
+  .brd-cta .brd-stone {
+    animation: none;
+  }
+  .brd-cta .brd-stone::before {
     transition: none;
   }
-  .afro-card-hover:hover,
-  .afro-press:active {
-    transform: none;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

@@ -1,23 +1,46 @@
-import type { Metadata } from "next";
-import { Inter, Playfair_Display, Caveat_Brush, Geist, Instrument_Serif } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Albert_Sans, Fraunces, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
-const playfair = Playfair_Display({ subsets: ["latin"], variable: "--font-display", display: "swap" });
-const caveatBrush = Caveat_Brush({ subsets: ["latin"], weight: "400", variable: "--font-brush", display: "swap" });
-const geist = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
-const instrumentSerif = Instrument_Serif({
+const albertSans = Albert_Sans({
   subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  variable: "--font-instrument-serif",
+  weight: ["300", "400", "500", "600", "700"],
+  variable: "--font-sans",
   display: "swap",
 });
 
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  variable: "--font-display",
+  display: "swap",
+});
+
+const ibmPlexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-mono",
+  display: "swap",
+  preload: false,
+});
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#07080A",
+};
+
 export const metadata: Metadata = {
-  title: "Raíces Vivas by Kim",
-  description: "Jabonería saponificada en frío con semillas de maracuyá y velas vegetales",
+  title: "Raíces Vivas by Kim · Botánica viva en Cali",
+  description:
+    "De raíz dormida a piel en flor. Jabonería saponificada en frío con semillas de maracuyá y velas vegetales en cera de soya hechas a mano en San Fernando, Cali.",
+  openGraph: {
+    title: "Raíces Vivas by Kim · Botánica viva en Cali",
+    description:
+      "Jabonería saponificada en frío con semillas de maracuyá y velas vegetales hechas en pequeños lotes en San Fernando, Cali.",
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -25,14 +48,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="es"
       className={cn(
-        inter.variable,
-        playfair.variable,
-        caveatBrush.variable,
-        geist.variable,
-        instrumentSerif.variable
+        albertSans.variable,
+        fraunces.variable,
+        ibmPlexMono.variable,
+        "dark"
       )}
     >
-      <body className="min-h-screen bg-background font-sans text-foreground antialiased">
+      <body className="min-h-screen bg-[#07080A] font-sans text-[#EAEDDD] antialiased selection:bg-[#9AB07B]/30 selection:text-[#F8F7F0]">
         {children}
       </body>
     </html>

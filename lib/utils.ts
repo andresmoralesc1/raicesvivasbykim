@@ -5,18 +5,25 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
-export function formatCOP(amount: number): string {
+/**
+ * Formats Colombian Peso amounts. Accepts integer cents (e.g. 2200000 -> $ 22.000)
+ * when `fromCents` is true, or direct pesos when false.
+ */
+export function formatCOP(amount: number, fromCents = true): string {
+  const pesos = fromCents ? Math.round(amount / 100) : Math.round(amount);
   return new Intl.NumberFormat("es-CO", {
     style: "currency",
     currency: "COP",
     maximumFractionDigits: 0,
-  }).format(amount);
+  }).format(pesos);
 }
 
 export function formatDate(d: Date | string): string {
   const date = typeof d === "string" ? new Date(d) : d;
   return new Intl.DateTimeFormat("es-CO", {
-    day: "2-digit", month: "long", year: "numeric",
+    day: "2-digit",
+    month: "long",
+    year: "numeric",
   }).format(date);
 }
 
@@ -45,13 +52,14 @@ export function normalizeWhatsAppUrl(phone: string | null | undefined, text?: st
   if (!phone) return null;
   const digits = phone.replace(/\D/g, "");
   if (!digits) return null;
-  const fullPhone = digits.length === 10 && digits.startsWith("3")
-    ? `57${digits}`
-    : digits.startsWith("57")
-    ? digits
-    : digits.length <= 10
-    ? `57${digits}`
-    : digits;
+  const fullPhone =
+    digits.length === 10 && digits.startsWith("3")
+      ? `57${digits}`
+      : digits.startsWith("57")
+      ? digits
+      : digits.length <= 10
+      ? `57${digits}`
+      : digits;
   return text
     ? `https://wa.me/${fullPhone}?text=${encodeURIComponent(text)}`
     : `https://wa.me/${fullPhone}`;
